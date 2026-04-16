@@ -1,0 +1,8 @@
+services:
+  web_server:
+    image: rastasheep/ubuntu-sshd:18.04
+    container_name: nodo_ansible
+    ports:
+      - "2222:22"
+    environment:
+      - USER_PASSWORD=root

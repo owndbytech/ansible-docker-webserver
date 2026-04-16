@@ -1,0 +1,23 @@
+---
+- name: Configurar Servidor Web en Docker
+  hosts: webservers
+  become: yes
+  tasks:
+    - name: Actualizar repositorios
+      apt:
+        update_cache: yes
+
+    - name: Instalar Apache
+      apt:
+        name: apache2
+        state: present
+
+    - name: Crear una página web personalizada
+      copy:
+        content: "<h1>Tarea de Ansible: Servidor Web desplegado con exito!</h1>"
+        dest: /var/www/html/index.html
+
+    - name: Asegurar que Apache este corriendo
+      service:
+        name: apache2
+        state: started
